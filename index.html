@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="A little universe, made for Menka.">
+  <title>For Menka — A Little Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <section class="entrance" id="entrance">
+    <div class="entrance-stars">✦　·　　 ✧　　 ·　✦</div>
+    <p class="eyebrow">A LITTLE UNIVERSE, MADE FOR YOU</p>
+    <h1>BABY!<br><em>Are you ready?</em></h1>
+    <p class="knock">KNOCK KNOCK. OPEN WHEN READY.</p>
+    <button class="door-button" id="door" aria-label="Open the door">
+      <span class="door-glow"></span><span class="door-panel door-left"><i></i></span>
+      <span class="door-panel door-right"><i></i></span><span class="door-seam"></span>
+      <span class="door-label">COME ON IN, BABY</span>
+    </button>
+    <p class="entrance-foot">TAKE YOUR TIME. THIS IS OURS.</p>
+  </section>
+
+  <main class="experience" id="experience" hidden>
+    <header class="topline"><span>THE SAMYAK &amp; MENKA ARCHIVE</span><span>VOL. 01 · ALWAYS</span></header>
+    <button class="nav-trigger" id="navTrigger">☰ <span>OUR CHAPTERS</span></button>
+    <nav class="chapter-nav" id="chapterNav" hidden></nav>
+    <div class="progress-track"><span id="progress"></span></div>
+
+    <section class="corridor-intro reveal" id="beginning">
+      <p class="eyebrow">WELCOME TO OUR LITTLE WORLD</p>
+      <h2>Every wall has<br><em>a piece of us.</em></h2>
+      <p class="intro-copy">Walk slowly, baby. There is no rush here.</p>
+      <div class="scroll-cue">SCROLL TO WANDER <span>↓</span></div>
+    </section>
+    <div class="corridor" id="corridor"></div>
+    <section class="fame-section reveal" id="wall-of-fame">
+      <p class="eyebrow">A WALL FULL OF LITTLE FOREVERS</p>
+      <h2>WE HAVE COME<br><em>SO FAR, BABY.</em></h2>
+      <p class="fame-subtitle">And somehow, I still want a million more memories with you.</p>
+      <div class="fame-wall" id="fameWall"><button class="tiny-star" id="secretTrigger" aria-label="A little secret">✦</button></div>
+      <p class="signature">Love, <span>Samyak.</span></p><p class="closing-note">P.S. This wall is only going to get bigger.</p>
+    </section>
+    <section class="films-section" id="little-films">
+      <p class="eyebrow">MOVING MEMORIES</p><h2>A FEW SECONDS<br><em>WE GET TO KEEP.</em></h2>
+      <p class="fame-subtitle">Little films from our camera roll.</p><div class="video-grid" id="videoGrid"></div>
+    </section>
+    <section class="love-letter-section reveal" id="love-letter">
+      <p class="eyebrow">ONE LAST THING, BEFORE YOU GO</p>
+      <h2>A LETTER<br><em>FOR MY BABY.</em></h2>
+      <article class="love-letter-card">
+        <p class="letter-salutation">My Menka,</p>
+        <p>I don't think I tell you enough how much you mean to me. You have stood beside me through the messy bits, the uncertain days, the plans, the pressure and all the little things in between. You have made the world feel bigger and kinder.</p>
+        <p>When I see the world through a peephole, you open the whole fucking door for me. I hope I keep learning how to show up for you the way you deserve — with more patience, more time, more words, and more love in the little everyday moments.</p>
+        <p>We've come so far, baby. From our little trips and secret plans to the ordinary days that somehow become my favourite memories, I wouldn't trade this story for anything.</p>
+        <p>And I don't just want to remember what we've already lived. I want all the places we haven't been, all the laughs we haven't laughed, all the photographs we haven't taken, and all the quiet mornings still waiting for us.</p>
+        <p class="letter-signoff">I love you. Always choosing you.</p>
+        <p class="letter-name">Your Samyak. <span>♥</span></p>
+      </article>
+      <p class="end-note">WE HAVE COME SO FAR, BABY.<br><em>AND I'D STILL CHOOSE EVERY STEP WITH YOU.</em></p>
+    </section>
+    <footer class="site-footer">MADE WITH ALL MY HEART · FOR MENKA</footer>
+  </main>
+
+  <div class="fm-pill" id="fmPill" hidden>
+    <button class="fm-brand" id="playerToggle">◉ <span>SAMYAK FM</span></button>
+    <button id="previousTrack" aria-label="Previous">|◀</button>
+    <button class="fm-play" id="playToggle" aria-label="Play">▶</button>
+    <button id="nextTrack" aria-label="Next">▶|</button>
+    <button id="queueToggle" aria-label="Playlist">☷</button>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+  <aside class="player-panel" id="playerPanel" hidden>
+    <div class="panel-head"><div><p class="eyebrow">YOUR PERSONAL RADIO</p><h3>Samyak FM</h3></div><button class="icon-button" id="closePlayer">×</button></div>
+    <div class="now-playing"><div class="album-art">◉</div><div><strong id="trackTitle"></strong><span id="trackArtist"></span></div><span class="equalizer" id="equalizer">♪</span></div>
+    <div class="player-controls"><button id="panelPrevious">|◀</button><button class="big-play" id="panelPlay">▶</button><button id="panelNext">▶|</button></div>
+    <label class="volume-row">◖ <input id="volume" aria-label="Volume" type="range" min="0" max="1" step=".01" value=".78"></label>
+    <div class="queue-title">YOUR QUEUE <span id="trackCount"></span></div><div id="queue"></div>
+  </aside>
+
+  <div class="modal-backdrop" id="galleryModal" hidden><div class="gallery-modal">
+    <div class="modal-head"><div><p class="eyebrow" id="galleryEyebrow"></p><h2 id="galleryTitle"></h2><p id="galleryIntro"></p></div><button class="icon-button" id="closeGallery">×</button></div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div></div>
+  <div class="photo-viewer" id="photoViewer" hidden><button class="icon-button close-viewer" id="closePhoto">×</button><img id="viewerImage" alt=""><p id="viewerCaption"></p></div>
+  <div class="video-overlay" id="videoOverlay" hidden><div class="video-player"><button id="closeVideo">×</button><video id="videoPlayer" controls playsinline></video><p id="videoTitle"></p></div></div>
+  <div class="secret-backdrop" id="secretBackdrop" hidden><div class="secret-note"><button class="icon-button" id="closeSecret">×</button><span>✦</span><p>P.S. I know I don't always say it enough, but I am so fucking lucky to have you.</p><small>— your Samyak</small></div></div>
+</body>
+</html>
